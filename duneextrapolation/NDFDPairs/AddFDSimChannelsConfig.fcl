@@ -8,6 +8,7 @@ AddFDSimChannels:
   SimChannelsLabel: "elecDrift"
 
   NDFDH5FileLoc: ""
+  SimChannelsGroup: "fd_simchannels" # fd_simchannels_electron for the electron deposits
 }
 
 END_PROLOG

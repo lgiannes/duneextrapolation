@@ -96,6 +96,7 @@ private:
 
   // fcl params
   std::string fNDFDH5FileLoc;
+  std::string fSimChannelsGroup; // h5 group to write: fd_simchannels, or fd_simchannels_electron
 };
 
 
@@ -103,7 +104,8 @@ extrapolation::AddFDSimChannels::AddFDSimChannels(fhicl::ParameterSet const& p)
   : EDAnalyzer{p},
     fEventIDSEDLabel  (p.get<std::string>("EventIDSEDLabel")),
     fSimChannelsLabel (p.get<std::string>("SimChannelsLabel")),
-    fNDFDH5FileLoc    (p.get<std::string>("NDFDH5FileLoc"))
+    fNDFDH5FileLoc    (p.get<std::string>("NDFDH5FileLoc")),
+    fSimChannelsGroup (p.get<std::string>("SimChannelsGroup", "fd_simchannels"))
 {
   consumes<std::vector<sim::SimEnergyDeposit>>(fEventIDSEDLabel);
   consumes<std::vector<sim::SimChannel>>(fSimChannelsLabel);
@@ -139,7 +141,7 @@ void extrapolation::AddFDSimChannels::analyze(art::Event const& e)
     }
 
     const std::string groupPath = 
-      "fd_simchannels/" + std::to_string(eventID) + "/" + std::to_string(ch);
+      fSimChannelsGroup + "/" + std::to_string(eventID) + "/" + std::to_string(ch);
 
     fFile->createDataSet(groupPath, ionisations);
   }

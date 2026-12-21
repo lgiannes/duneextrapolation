@@ -135,6 +135,7 @@ private:
   std::vector<int> fEventIDs;
 
   std::string fNDFDH5FileLoc;
+  std::string fDeposDataset; // h5 dataset with the FD deposits: fd_deps, or fd_deps_electron
 
   bool fInsideNDOnly;
   double fTargetSEDLen;
@@ -143,6 +144,7 @@ private:
 extrapolation::LoadFDDepos::LoadFDDepos(fhicl::ParameterSet const& p)
   : EDProducer{p},
     fNDFDH5FileLoc (p.get<std::string>("NDFDH5FileLoc")),
+    fDeposDataset  (p.get<std::string>("DeposDataset", "fd_deps")),
     fInsideNDOnly (p.get<bool>("InsideNDOnly")),
     fTargetSEDLen  (p.get<double>("TargetSEDLen"))
 {
@@ -241,7 +243,8 @@ void extrapolation::LoadFDDepos::beginJob()
   HighFive::DataSet datasetVtx = fFile->getDataSet("fd_vertices");
   datasetVtx.read(readVtx);
   std::vector<depo> readDepos;
-  HighFive::DataSet datasetDepos = fFile->getDataSet("fd_deps");
+  std::cout << "Reading deposits from dataset " << fDeposDataset << "\n";
+  HighFive::DataSet datasetDepos = fFile->getDataSet(fDeposDataset);
   datasetDepos.read(readDepos);
 
   // Create maps eventIDs and data

@@ -5,6 +5,7 @@ LoadFDDepos:
   module_type: "LoadFDDepos"
 
   NDFDH5FileLoc: ""
+  DeposDataset: "fd_deps" # fd_deps_electron for the lepton-swapped (electron) deposits
   InsideNDOnly: false
   TargetSEDLen:  0.04 # cm. split depos into steps approximately this size, 0.0 turns this off
 }
